@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>رسالة إلى أميرتي روان</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #141e30, #243b55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Tahoma', sans-serif;
+        color: #fff;
+    }
+
+    .box {
+        background: rgba(0,0,0,0.5);
+        padding: 40px;
+        border-radius: 18px;
+        text-align: center;
+        width: 90%;
+        max-width: 480px;
+        box-shadow: 0 0 30px rgba(0,0,0,0.6);
+    }
+
+    h1 {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    .name {
+        font-size: 26px;
+        color: #ff6b9d;
+        margin-bottom: 15px;
+        opacity: 0;
+        animation: fadeGlow 2s forwards;
+        text-shadow: 0 0 10px rgba(255,107,157,0.7);
+    }
+
+    @keyframes fadeGlow {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    button {
+        padding: 10px 26px;
+        margin: 8px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 15px;
+        transition: 0.3s;
+        background: #ff6b9d;
+        color: #fff;
+    }
+
+    .secondary { background: #666; }
+
+    button:hover { transform: scale(1.08); }
+
+    #message {
+        font-size: 18px;
+        line-height: 2;
+        white-space: pre-line;
+        min-height: 200px;
+        margin-top: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/10/03/audio_3b0b7f3b3d.mp3" type="audio/mpeg">
+</audio>
+
+<div class="box">
+    <h1 id="question">انتِ روان؟</h1>
+
+    <div id="buttons">
+        <button onclick="start()">نعم</button>
+        <button class="secondary" onclick="repeatQuestion()">لا</button>
+    </div>
+
+    <div id="name" class="name" style="display:none;">روان</div>
+
+    <div id="message"></div>
+
+    <div id="navButtons" style="display:none;">
+        <button class="secondary" onclick="prevMessage()">الرسالة السابقة</button>
+        <button onclick="nextMessage()">الرسالة التالية</button>
+    </div>
+</div>
+
+<script>
+const questionVariants = [
+    "أكيد انتِ روان؟ 🌸",
+    "القلب دا يكول إنك روان… صح؟",
+    "لا تكذبين على قلبي… انتِ روان؟",
+    "أعيد السؤال لأن الاسم غالي… روان؟",
+    "آخر مرة أسأل… انتِ روان؟ 🌙"
+];
+
+const messages = [
+من سجاد إلى أميرته روان
+
+من أول مرة خطر اسمچ ببالي،
+حسّيت إن الهدوء دخل قلبي بدون استئذان،
+وصارت الدنيا أخف، حتى بتعبها.
+
+أحبچ أميرتي,
+
+من سجاد إلى أميرته روان
+
+روان…
+مو اسم وبس،
+هو شعور،
+هو طمأنينة تجي ويا التعب وتگول: ارتاح.
+
+أحبچ أميرتي,
+
+من سجاد إلى أميرته روان
+
+أكو ناس تمر بحياتنا مرور،
+وأكو ناس، مثلچ،
+تدخل وتغيّر ترتيب القلب كله.
+
+أحبچ أميرتي,
+
+من سجاد إلى أميرته روان
+
+إذا يوم شفتيني ساكت،
+فهذا مو بعد،
+هذا لأن اسمچ دا يملأ روحي
+وما محتاج أحچي.
+
+أحبچ أميرتي,
+
+من سجاد إلى أميرته روان
+
+أغار عليچ من الحزن،
+وأغار عليچ من الضوجة،
+وأغار حتى من الأيام لا تتعبچ.
+
+أحبچ أميرتي,
+
+من سجاد إلى أميرته روان
+
+يمكن ما أعرف أعبّر مثل الشعراء،
+بس أعرف أحبچ بصدق
+ما يعرف التمثيل.
+
+أحبچ أميرتي,
+
+من سجاد إلى أميرته روان
+
+إذا ضاعت الدنيا،
+أعرف إن صوتچ
+هو الطريق الوحيد للراحة.
+
+أحبچ أميرتي,
+
+من سجاد إلى أميرته روان
+
+روان…
+انتي مو فصل بحياتي،
+انتي الرواية كلها،
+وأنا أحب أعيد قراءتچ كل يوم.
+
+أحبچ أميرتي
+];
+
+let qIndex = 0;
+let msgIndex = 0;
+
+function repeatQuestion() {
+    document.getElementById("question").innerText =
+        questionVariants[qIndex % questionVariants.length];
+    qIndex++;
+}
+
+function start() {
+    document.getElementById("question").innerText = "رسالة إلى أميرتي روان";
+    document.getElementById("buttons").style.display = "none";
+
+    const nameDiv = document.getElementById("name");
+    nameDiv.style.display = "block";
+    nameDiv.style.animation = "none";
+    void nameDiv.offsetWidth;
+    nameDiv.style.animation = "fadeGlow 2s forwards";
+
+    document.getElementById("navButtons").style.display = "block";
+    showMessage();
+}function showMessage() {
+    document.getElementById("message").innerText = messages[msgIndex];
+}
+
+function nextMessage() {
+    if (msgIndex < messages.length - 1) {
+        msgIndex++;
+        showMessage();
+    }
+}
+
+function prevMessage() {
+    if (msgIndex > 0) {
+        msgIndex--;
+        showMessage();
+    }
+}
+</script>
+
+</body>
+</html>
